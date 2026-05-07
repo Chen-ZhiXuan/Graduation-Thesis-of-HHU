@@ -1,7 +1,7 @@
 # hhu-thesis-bachelor
 河海大学本科毕业论文LaTeX模板（理工科）
 
->更新时间：2024年
+>更新时间：2026年
 
 ## 简介
 本项目基于曹文翰老师的[hhuthesis](https://github.com/caowenhan/hhuthesis)项目开发
