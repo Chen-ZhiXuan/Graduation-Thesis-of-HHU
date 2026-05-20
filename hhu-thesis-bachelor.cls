@@ -1,6 +1,6 @@
 \NeedsTeXFormat{LaTeX2e}[2008/05/04]
-\ProvidesClass{hhu-thesis-bachelor}[2023/11/23 hhu-thesis-bachelor class]
-\LoadClass[zihao=-4,a4paper,twoside,openright,UTF8,space=auto]{ctexbook}
+\ProvidesClass{hhu-thesis-bachelor}[2026/05/13 3.0 hhu-thesis-bachelor class]
+\LoadClass[zihao=-4,a4paper,twoside,openright,UTF8,space=auto,AutoFakeBold]{ctexbook}
 
 %%
 %% the setup of ctex package
@@ -222,7 +222,7 @@ footskip=0.7cm % 页脚1.8cm %
 \addtocontents{lof}{\protect\hypersetup{hidelinks}}
 
 %% 设置目录格式
-\titlecontents{chapter}[0pt]{\bfseries\heiti \zihao{4}}
+\titlecontents{chapter}[0pt]{\bfseries\songti \zihao{4}}
     {\thecontentslabel\hspace{0.5\ccwd}}{}
     {\hspace{.5em}\titlerule*{.}\contentspage}
 \titlecontents{section}[2\ccwd]{\songti \zihao{-4}}
@@ -336,18 +336,6 @@ footskip=0.7cm % 页脚1.8cm %
 % 上标引用
 \newcommand{\upcite}[1]{\textsuperscript{\cite{#1}}}
 
-%% 获取引用文件
-\def\hhut@getfileinfo#1 #2 #3\relax#4\relax{%
-  \def\hhutfiledate{#1}%
-  \def\hhutfileversion{#2}%
-  \def\hhutfileinfo{#3}}%
-\expandafter\ifx\csname ver@hhuthesis.cls\endcsname\relax
-  \edef\reserved@a{\csname ver@ctextemp_hhuthesis.cls\endcsname}
-\else
-  \edef\reserved@a{\csname ver@hhuthesis.cls\endcsname}
-\fi
-\expandafter\hhut@getfileinfo\reserved@a\relax? ? \relax\relax
-
 %% 引用超链接
 \hypersetup{
 	bookmarksnumbered,%
@@ -374,8 +362,8 @@ footskip=0.7cm % 页脚1.8cm %
 }
 
 %% 设置无序列表的标签符号
-\setlist[itemize,1]{label=$\medbullet$}
-\setlist[itemize,2]{label=$\balcksquare$}
+\setlist[itemize,1]{label=$\bullet$}
+\setlist[itemize,2]{label=$\blacksquare$}
 \setlist[itemize,3]{label=$\Diamondblack$}
 
 %% listings 源代码显示
@@ -450,7 +438,7 @@ footskip=0.7cm % 页脚1.8cm %
         \includegraphics[height=25mm]{hhuname.png}\\
         \vskip 10pt
         \def\ULthickness{2pt}
-        {\songti \zihao{1} \hhut@label@thesistype}
+        {\songti \bfseries \zihao{1} \hhut@label@thesistype}
         \begin{spacing}{2.5}
         {\heiti \zihao{2} \bfseries
         \hhut@value@title
@@ -458,7 +446,7 @@ footskip=0.7cm % 页脚1.8cm %
         \end{spacing}
         \vskip 30pt
     \end{center}
-    \begin{spacing}{2.0}
+    \begin{spacing}{2.5}
     {\songti \zihao{-3} \bfseries
         \begin{centering}
             \noindent
@@ -504,7 +492,7 @@ footskip=0.7cm % 页脚1.8cm %
         {\rmfamily \zihao{2} \textbf{BACHELOR'S DEGREE THESIS
         OF HOHAI UNIVERSITY}}
         \vskip 60pt
-        \begin{spacing}{2.0}
+        \begin{spacing}{2.5}
             {\zihao{2} \textbf{\hhut@value@englishtitle}}
         \vskip 60pt
         \begin{centering}
@@ -617,7 +605,7 @@ footskip=0.7cm % 页脚1.8cm %
 
 %% 参考文献
 \renewenvironment{thebibliography}[1]
-     {\zihao{5}
+     {\zihao{-4}
       \chapter*{\bibname}
       \@mkboth{\MakeUppercase\bibname}{\MakeUppercase\bibname}%
       \addcontentsline{toc}{chapter}{参考文献}

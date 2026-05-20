@@ -40,6 +40,8 @@
 *.synctex.gz(busy)
 *.pdfsync
 
+*.hd
+
 ## Build tool directories for auxiliary files
 # latexrun
 latex.out/
